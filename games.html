@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Sister's Mini Games 🌸</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+* {box-sizing:border-box;margin:0;padding:0;font-family:'Quicksand',sans-serif;}
+body{background:linear-gradient(135deg,#ffc1f3,#ffe1f8);color:#ff1493;text-align:center;transition:0.5s;min-height:100vh;}
+h1{font-family:'Pacifico',cursive;font-size:2.5rem;margin:20px 0;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+nav{display:inline-flex;gap:20px;padding:10px 20px;margin-bottom:20px;border-radius:999px;background:rgba(255,255,255,0.85);box-shadow:0 6px 15px rgba(0,0,0,0.15);}
+nav a{color:#ff1493;font-weight:700;text-decoration:none;cursor:pointer;position:relative;transition:0.3s;text-decoration: none;}
+nav a::after{content:'';display:block;height:3px;width:0;background:#ff69b4;margin-top:5px;transition:width 0.3s;border-radius:2px;}
+nav a:hover{color:#ff69b4;transform:scale(1.1);}
+nav a:hover::after{width:100%;}
+nav a.active{font-weight:800;color:#ff1493;}
+nav a.active::after{width:100%;background:#ff1493;}
+.buttons{margin:15px auto;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.btn{background:linear-gradient(135deg,#ff69b4,#ffb6e6);padding:10px 20px;border-radius:999px;color:white;font-weight:600;cursor:pointer;transition:0.3s;}
+.btn:hover{transform:scale(1.08);}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;width:90%;max-width:1000px;margin:auto;}
+.game-card{background:rgba(255,255,255,0.65);border-radius:20px;padding:15px;box-shadow:0 6px 15px rgba(255,105,180,0.3);transition:0.3s;}
+.game-card:hover{transform:scale(1.05);box-shadow:0 10px 25px rgba(255,105,180,0.5);}
+.game-card h3{margin-bottom:10px;font-family:'Pacifico',cursive;font-size:1.2rem;}
+canvas{background:rgba(255,182,193,0.3);border-radius:15px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<h1>🌸 Sister's Mini Games 🌸</h1>
+
+<nav>
+  <a href="phebe.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a class="active" href="games.html">Games</a>
+</nav>
+
+<div class="buttons">
+  <div class="btn" onclick="cuteMode()">✨ Cute Mode</div>
+  <div class="btn" onclick="pinkVibes()">💖 Pink Vibes</div>
+  <div class="btn" onclick="slay()">🔥 Slay</div>
+</div>
+
+<div class="games-grid">
+
+  <!-- Game 1: Click the Heart -->
+  <div class="game-card">
+    <h3>1. Click the Heart</h3>
+    <p>Click hearts to score points!</p>
+    <div id="game1-score">Score: 0</div>
+    <button class="btn" onclick="startGame1()">Start</button>
+    <div id="game1-area" style="margin-top:10px; min-height:100px;"></div>
+  </div>
+
+  <!-- Game 2: Color Match -->
+  <div class="game-card">
+    <h3>2. Color Match</h3>
+    <p>Pick the correct pink color!</p>
+    <button class="btn" onclick="startGame2()">Start</button>
+    <div id="game2-area" style="margin-top:10px; min-height:100px;"></div>
+  </div>
+
+  <!-- Game 3: Memory Game -->
+  <div class="game-card">
+    <h3>3. Memory Game</h3>
+    <p>Match the cute emojis!</p>
+    <button class="btn" onclick="startGame3()">Start</button>
+    <div id="game3-area" style="margin-top:10px; min-height:100px;"></div>
+  </div>
+
+  <!-- Game 4: Catch the Star -->
+  <div class="game-card">
+    <h3>4. Catch the Star</h3>
+    <p>Move the cursor to catch falling stars!</p>
+    <canvas id="game4-canvas" width="180" height="150"></canvas>
+    <button class="btn" onclick="startGame4()">Start</button>
+  </div>
+
+  <!-- Game 5: Balloon Pop -->
+  <div class="game-card">
+    <h3>5. Balloon Pop</h3>
+    <p>Click the balloons before they float away!</p>
+    <div id="game5-area" style="margin-top:10px; min-height:100px;"></div>
+    <button class="btn" onclick="startGame5()">Start</button>
+  </div>
+
+  <!-- Game 6: Sparkle Tap -->
+  <div class="game-card">
+    <h3>6. Sparkle Tap</h3>
+    <p>Tap sparkles appearing randomly!</p>
+    <div id="game6-area" style="margin-top:10px; min-height:100px;"></div>
+    <button class="btn" onclick="startGame6()">Start</button>
+  </div>
+
+  <!-- Game 7: Mini Puzzle -->
+  <div class="game-card">
+    <h3>7. Mini Puzzle</h3>
+    <p>Drag and drop pieces!</p>
+    <div id="game7-area" style="margin-top:10px; min-height:100px;"></div>
+    <button class="btn" onclick="startGame7()">Start</button>
+  </div>
+
+  <!-- Game 8: Quick Math -->
+  <div class="game-card">
+    <h3>8. Quick Math</h3>
+    <p>Solve pink math questions fast!</p>
+    <div id="game8-area" style="margin-top:10px; min-height:50px;"></div>
+    <button class="btn" onclick="startGame8()">Start</button>
+  </div>
+
+  <!-- Game 9: Reaction Test -->
+  <div class="game-card">
+    <h3>9. Reaction Test</h3>
+    <p>Click when the screen flashes pink!</p>
+    <div id="game9-area" style="margin-top:10px; min-height:50px;"></div>
+    <button class="btn" onclick="startGame9()">Start</button>
+  </div>
+
+  <!-- Game 10: Emoji Race -->
+  <div class="game-card">
+    <h3>10. Emoji Race</h3>
+    <p>Move your emoji with arrow keys!</p>
+    <canvas id="game10-canvas" width="180" height="100"></canvas>
+    <button class="btn" onclick="startGame10()">Start</button>
+  </div>
+
+</div>
+
+<script>
+// Mode buttons
+function cuteMode(){document.body.classList.toggle("cute");}
+function pinkVibes(){document.body.classList.toggle("pink");}
+function slay(){const h=document.querySelector("h1");h.style.animation="none";h.offsetHeight;h.style.animation="bounce 1s";}
+
+// Navigation placeholders
+function goHome(){alert("Go to Home page!");}
+function goAbout(){alert("Go to About page!");}
+function goGallery(){alert("Go to Gallery page!");}
+function goContact(){alert("Go to Contact page!");}
+
+// ----------- Mini Games Scripts -----------
+
+// 1. Click the Heart
+function startGame1(){
+  const area=document.getElementById("game1-area");
+  area.innerHTML="";
+  let score=0;
+  const scoreEl=document.getElementById("game1-score");
+  const interval=setInterval(()=>{
+    const heart=document.createElement("span");
+    heart.textContent="💖";
+    heart.style.position="absolute";
+    heart.style.fontSize="20px";
+    heart.style.left=Math.random()*150+"px";
+    heart.style.top=Math.random()*80+"px";
+    heart.style.cursor="pointer";
+    heart.onclick=function(){score++;scoreEl.textContent="Score: "+score;heart.remove();}
+    area.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  },800);
+  setTimeout(()=>clearInterval(interval),15000);
+}
+
+// 2. Color Match
+function startGame2(){
+  const area=document.getElementById("game2-area");
+  area.innerHTML="";
+  const colors=["#ffc1f3","#ffb6e6","#ff69b4","#ff1493"];
+  const correct=colors[Math.floor(Math.random()*colors.length)];
+  const promptEl=document.createElement("p");
+  promptEl.textContent="Click the correct color!";
+  area.appendChild(promptEl);
+  colors.forEach(c=>{
+    const btn=document.createElement("button");
+    btn.className="btn";
+    btn.style.background=c;
+    btn.style.margin="5px";
+    btn.onclick=function(){
+      if(c===correct) alert("Correct!"); else alert("Try again!");
+    }
+    area.appendChild(btn);
+  });
+}
+
+// 3. Memory Game (simple emoji flip)
+function startGame3(){
+  const area=document.getElementById("game3-area");
+  area.innerHTML="";
+  const emojis=["🌸","💖","✨","🎀"];
+  const arr=emojis.concat(emojis).sort(()=>0.5-Math.random());
+  arr.forEach(e=>{
+    const btn=document.createElement("button");
+    btn.textContent="❔";
+    btn.className="btn";
+    btn.style.margin="3px";
+    btn.onclick=function(){
+      btn.textContent=e;
+    }
+    area.appendChild(btn);
+  });
+}
+
+// 4. Catch the Star (simple canvas game)
+function startGame4(){
+  const canvas=document.getElementById("game4-canvas");
+  const ctx=canvas.getContext("2d");
+  let score=0;
+  let y=-20;
+  let x=Math.random()*canvas.width;
+  let mouseX=canvas.width/2;
+  canvas.onmousemove=e=>{mouseX=e.offsetX;}
+  const interval=setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="yellow";
+    ctx.beginPath();
+    ctx.arc(x,y,10,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle="pink";
+    ctx.fillRect(mouseX-15,canvas.height-20,30,10);
+    y+=3;
+    if(y>=canvas.height-20 && Math.abs(mouseX-x)<15){score++;}
+    if(y>canvas.height){y=-20;x=Math.random()*canvas.width;}
+    ctx.fillStyle="black";ctx.fillText("Score: "+score,10,15);
+  },30);
+  setTimeout(()=>clearInterval(interval),15000);
+}
+
+// 5. Balloon Pop
+function startGame5(){
+  const area=document.getElementById("game5-area");
+  area.innerHTML="";
+  let score=0;
+  const interval=setInterval(()=>{
+    const balloon=document.createElement("span");
+    balloon.textContent="🎈";
+    balloon.style.position="absolute";
+    balloon.style.fontSize="25px";
+    balloon.style.left=Math.random()*150+"px";
+    balloon.style.top="100px";
+    balloon.style.cursor="pointer";
+    balloon.onclick=function(){score++;balloon.remove();}
+    area.appendChild(balloon);
+    setTimeout(()=>balloon.remove(),2000);
+  },800);
+  setTimeout(()=>clearInterval(interval),15000);
+}
+
+// 6. Sparkle Tap
+function startGame6(){
+  const area=document.getElementById("game6-area");
+  area.innerHTML="";
+  let score=0;
+  const interval=setInterval(()=>{
+    const sparkle=document.createElement("span");
+    sparkle.textContent="✨";
+    sparkle.style.position="absolute";
+    sparkle.style.fontSize="20px";
+    sparkle.style.left=Math.random()*150+"px";
+    sparkle.style.top=Math.random()*80+"px";
+    sparkle.style.cursor="pointer";
+    sparkle.onclick=function(){score++;sparkle.remove();}
+    area.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),1500);
+  },700);
+  setTimeout(()=>clearInterval(interval),15000);
+}
+
+// 7. Mini Puzzle
+function startGame7(){
+  const area=document.getElementById("game7-area");
+  area.innerHTML="Drag the pieces to correct spots! (Simulated)";
+}
+
+// 8. Quick Math
+function startGame8(){
+  const area=document.getElementById("game8-area");
+  area.innerHTML="";
+  const a=Math.floor(Math.random()*10)+1;
+  const b=Math.floor(Math.random()*10)+1;
+  const ans=a+b;
+  const btn=document.createElement("button");
+  btn.className="btn";
+  btn.textContent="Submit Answer";
+  const input=document.createElement("input");
+  input.type="number";input.placeholder="Your Answer";
+  area.appendChild(document.createTextNode(`${a} + ${b} = `));
+  area.appendChild(input);area.appendChild(btn);
+  btn.onclick=function(){
+    if(Number(input.value)===ans) alert("Correct!"); else alert("Wrong!");
+  }
+}
+
+// 9. Reaction Test
+function startGame9(){
+  const area=document.getElementById("game9-area");
+  area.innerHTML="";
+  const wait=Math.random()*3000+1000;
+  setTimeout(()=>{
+    area.style.background="pink";
+    area.textContent="CLICK!";
+    const clickHandler=()=>{alert("Reaction recorded!"); area.style.background=""; area.textContent=""; area.removeEventListener("click",clickHandler);}
+    area.addEventListener("click",clickHandler);
+  },wait);
+}
+
+// 10. Emoji Race
+function startGame10(){
+  const canvas=document.getElementById("game10-canvas");
+  const ctx=canvas.getContext("2d");
+  let x=10; const y=50;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillText("🏃‍♀️",x,y);
+  const interval=setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillText("🏃‍♀️",x,y);
+  },50);
+  document.onkeydown=e=>{
+    if(e.key==="ArrowRight"){x+=5;}
+    if(e.key==="ArrowLeft"){x-=5;}
+  }
+  setTimeout(()=>clearInterval(interval),15000);
+}
+</script>
+
+</body>
+</html>

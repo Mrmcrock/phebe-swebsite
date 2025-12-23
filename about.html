@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 About My Sister 🌸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Quicksand', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffc1f3, #ffe1f8);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #ff1493;
+  text-align: center;
+  transition: background 0.8s, filter 0.5s;
+}
+
+/* Cute Mode Background pulse */
+body.cute {
+  animation: pulsePink 3s infinite alternate;
+}
+
+@keyframes pulsePink {
+  0% { background: linear-gradient(135deg, #ffc1f3, #ffe1f8); }
+  50% { background: linear-gradient(135deg, #ffb6e6, #ffc0cb); }
+  100% { background: linear-gradient(135deg, #ffc1f3, #ffe1f8); }
+}
+
+/* Title */
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3rem;
+  margin: 30px 0 15px;
+  animation: bounce 2s infinite;
+  transition: transform 0.5s;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* NAV */
+nav {
+  display: inline-flex;
+  gap: 28px;
+  padding: 14px 30px;
+  margin-bottom: 40px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  border: 2px solid rgba(255,105,180,0.35);
+  transition: 0.3s;
+}
+
+nav a {
+  color: #ff1493;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s all;
+  text-decoration: none;
+}
+
+nav a::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 0;
+  background: #ff69b4;
+  transition: width 0.3s;
+  border-radius: 2px;
+  margin-top: 5px;
+}
+
+nav a:hover {
+  color: #ff69b4;
+  transform: scale(1.1);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Active nav link */
+nav a.active {
+  color: #ff1493;
+  font-weight: 800;
+}
+
+nav a.active::after {
+  width: 100%;
+  background: #ff1493;
+}
+
+/* Hero */
+.hero {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(6px);
+  padding: 35px;
+  border-radius: 30px;
+  width: 90%;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(255,105,180,0.3);
+  transition: 0.5s all;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: linear-gradient(135deg, #ff69b4, #ffb6e6);
+  padding: 12px 26px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(255,105,180,0.4);
+  transition: transform 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+/* About Cards */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  width: 90%;
+  max-width: 900px;
+  margin: 50px auto;
+}
+
+.card {
+  background: rgba(255,255,255,0.6);
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(255,105,180,0.25);
+  transition: 0.3s all;
+}
+
+.card.cute-glow {
+  box-shadow: 0 0 20px #ffb6e6;
+  border: 2px solid #ffc1f3;
+}
+
+/* Bio Section */
+.bio {
+  width: 80%;
+  max-width: 700px;
+  margin: 40px auto;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  background: rgba(255,255,255,0.6);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(255,105,180,0.25);
+}
+
+/* Effects */
+.heart, .sparkle, .flower {
+  position: fixed;
+  pointer-events: none;
+}
+
+.heart, .flower {
+  font-size: 22px;
+  animation: float 7s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(60px); opacity: 0; }
+}
+
+.sparkle {
+  font-size: 18px;
+  animation: pop 1s forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Hero glow for Cute Mode */
+.cute .hero {
+  box-shadow: 0 0 40px rgba(255,192,203,0.8);
+}
+.cute .quote {
+  color: #ff69b4;
+  animation: wiggle 1.5s infinite alternate;
+}
+
+@keyframes wiggle {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 About My Sister 🌸</h1>
+
+<nav>
+  <a href="phebe.html">Home</a>
+  <a class="active" href="phebe.html">About</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a onclick="goToGames()">Games</a>
+</nav>
+
+<div class="hero">
+  <p>Learn more about my amazing sister! Full of sparkle, style, and positive vibes.</p>
+
+  <div class="buttons">
+    <div class="btn" onclick="cuteMode()">✨ Cute Mode</div>
+    <div class="btn" onclick="pinkVibes()">💖 Pink Vibes</div>
+    <div class="btn" onclick="slay()">🔥 Slay</div>
+  </div>
+</div>
+
+<div class="bio">
+  <p>My sister is a bright, creative, and energetic individual with a love for all things pink and sparkly. She enjoys exploring cute fashion, playing engaging games, and spreading positivity wherever she goes. Her presence makes every day feel lively and magical. She is very active, occasionally a little impatient, and appreciates when others respect her boundaries. While she enjoys football to some extent, her true passion lies in basketball, though she has often mentioned that tennis is her favorite sport of all.</p>
+</div>
+
+<div class="about-cards">
+  <div class="card">🎨 Creative<br>Always making art and crafts</div>
+  <div class="card">💖 Kind<br>Full of love for everyone</div>
+  <div class="card">🌸 Fun<br>Loves to play and laugh</div>
+  <div class="card">✨ Magical<br>Brightens up any room</div>
+</div>
+
+<script>
+function cuteMode() {
+  document.body.classList.toggle("cute");
+
+  for (let i = 0; i < 8; i++) spawnHeart();
+  for (let i = 0; i < 12; i++) spawnSparkle();
+  for (let i = 0; i < 5; i++) spawnFlower();
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.classList.add("cute-glow");
+    setTimeout(() => card.classList.remove("cute-glow"), 1000);
+  });
+
+  const hero = document.querySelector(".hero");
+  hero.style.transform = "scale(1.02)";
+  setTimeout(() => hero.style.transform = "scale(1)", 800);
+}
+
+function pinkVibes() {
+  document.body.classList.toggle("pink");
+}
+
+function slay() {
+  const h = document.querySelector("h1");
+  h.style.animation = "none";
+  h.offsetHeight;
+  h.style.animation = "bounce 1s";
+  for (let i = 0; i < 15; i++) spawnSparkle();
+}
+
+function goHome() {
+  alert("Go back to Home page!");
+}
+
+function goToGames() {
+  alert("Games page coming soon!");
+}
+
+function spawnHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "💖";
+  h.style.left = Math.random() * 100 + "%";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 7000);
+}
+
+function spawnSparkle() {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.textContent = "✨";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+}
+
+function spawnFlower() {
+  const f = document.createElement("div");
+  f.className = "flower";
+  f.textContent = "🌸";
+  f.style.left = Math.random() * 100 + "%";
+  f.style.top = Math.random() * 100 + "%";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
